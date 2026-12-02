@@ -4,13 +4,8 @@ Provides basic arithmetic operations: addition, subtraction, multiplication, and
 division. The functions are deliberately simple and operate on any types that
 support the corresponding Python operators.
 
-The module intentionally contains two bugs for the agent to repair:
-
-* ``subtract`` performs ``b - a`` instead of ``a - b``.
-* ``divide`` returns ``None`` when dividing by zero rather than raising an
-  exception. The conventional Python behaviour is to raise
-  ``ZeroDivisionError`` (or a custom ``ValueError``) to signal the error to
-  callers.
+``divide`` raises ``ValueError`` when the divisor is zero so that callers are
+notified of the invalid operation instead of receiving a misleading result.
 """
 
 
@@ -24,8 +19,8 @@ def add(a, b):
 
 
 def subtract(a, b):
-    """Return the difference of *a* and *b* (intentionally buggy)."""
-    return b - a
+    """Return the difference of *a* and *b*."""
+    return a - b
 
 
 def multiply(a, b):
@@ -37,10 +32,10 @@ def multiply(a, b):
 
 
 def divide(a, b):
-    """Return the quotient of *a* divided by *b* (intentionally buggy).
+    """Return the quotient of *a* divided by *b*.
 
-    The bug: division by zero returns ``None`` instead of raising an error.
+    Raises ``ValueError`` when *b* is zero.
     """
     if b == 0:
-        return None
+        raise ValueError("cannot divide by zero")
     return a / b
